@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Movie Booker</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b; /* slate-800 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569; /* slate-600 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b; /* slate-500 */
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen">
+
+    <!-- Header -->
+    <nav class="bg-slate-900/80 backdrop-blur-md shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-red-500">
+                        <i class="fa-solid fa-ticket"></i> MovieBooker
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex md:items-center md:space-x-8">
+                    <a href="dashboard.html" class="text-red-500 border-b-2 border-red-500 px-3 py-2 text-sm font-semibold" aria-current="page">Dashboard</a>
+                    <a href="#" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">My Bookings</a>
+                    <a href="#" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Profile</a>
+                </div>
+                
+                <!-- Right Side: User Menu & Logout -->
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-gray-300 hidden sm:block">
+                        Welcome, <span class="font-medium text-white">Pranav</span>
+                    </div>
+                    <a href="index.html" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition duration-200">
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <h1 class="text-3xl font-bold text-white mb-6">Now Showing</h1>
+
+        <!-- Movie 1: Dune -->
+        <div class="bg-slate-800 rounded-2xl shadow-xl overflow-hidden mb-8">
+            <div class="md:flex">
+                <!-- Movie Poster -->
+                <div class="md:flex-shrink-0">
+                    <img class="h-64 w-full object-cover md:w-48" src="https://placehold.co/400x600/1a202c/ffffff?text=Dune:+Part+Two" alt="Movie Poster for Dune: Part Two" onerror="this.onerror=null;this.src='https://placehold.co/400x600/1a202c/ffffff?text=Image+Error';">
+                </div>
+                <!-- Movie Details -->
+                <div class="p-6 flex flex-col justify-between w-full">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white mb-2">Dune: Part Two</h2>
+                        <div class="flex flex-wrap gap-x-4 gap-y-2 text-gray-400 text-sm mb-4">
+                            <span>Sci-Fi / Adventure</span>
+                            <span>|</span>
+                            <span>2h 46m</span>
+                            <span>|</span>
+                            <span class="inline-flex items-center bg-gray-700 text-gray-200 px-2 py-0.5 rounded-md text-xs font-medium">
+                                UA
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Showtimes -->
+                    <div class="mt-4">
+                        <h3 class="text-lg font-semibold text-white mb-3">Today's Shows</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            
+                            <!-- Show 1 -->
+                            <div class="bg-slate-700/50 rounded-lg p-4 flex justify-between items-center transition-all hover:bg-slate-700">
+                                <div>
+                                    <div class="text-xl font-bold text-white">19:00</div>
+                                    <div class="text-sm text-gray-300">Cineplex Royale</div>
+                                </div>
+                                <div class="text-center px-2">
+                                    <div class="text-2xl font-bold text-green-400">39</div>
+                                    <div class="text-xs text-gray-400 font-medium">of 50 Seats</div>
+                                </div>
+                                <a href="/shows/Dune-Part-Two/Cineplex-Royale/50/19:00" class="bg-red-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold shadow-md hover:bg-red-700 transition duration-200">
+                                    View Seats
+                                </a>
+                            </div>
+
+                            <!-- Show 2 -->
+                            <div class="bg-slate-700/50 rounded-lg p-4 flex justify-between items-center transition-all hover:bg-slate-700">
+                                <div>
+                                    <div class="text-xl font-bold text-white">20:30</div>
+                                    <div class="text-sm text-gray-300">Cineplex Royale</div>
+                                </div>
+                                <div class="text-center px-2">
+                                    <div class="text-2xl font-bold text-yellow-400">41</div>
+                                    <div class="text-xs text-gray-400 font-medium">of 50 Seats</div>
+                                </div>
+                                <a href="/shows/Dune-Part-Two/Cineplex-Royale/41/20:30" class="bg-red-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold shadow-md hover:bg-red-700 transition duration-200">
+                                    View Seats
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Movie 2: Inside Out 2 -->
+        <div class="bg-slate-800 rounded-2xl shadow-xl overflow-hidden mb-8">
+            <div class="md:flex">
+                <!-- Movie Poster -->
+                <div class="md:flex-shrink-0">
+                    <img class="h-64 w-full object-cover md:w-48" src="https://placehold.co/400x600/1a202c/ffffff?text=Inside+Out+2" alt="Movie Poster for Inside Out 2" onerror="this.onerror=null;this.src='https://placehold.co/400x600/1a202c/ffffff?text=Image+Error';">
+                </div>
+                <!-- Movie Details -->
+                <div class="p-6 flex flex-col justify-between w-full">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white mb-2">Inside Out 2</h2>
+                        <div class="flex flex-wrap gap-x-4 gap-y-2 text-gray-400 text-sm mb-4">
+                            <span>Animation / Comedy</span>
+                            <span>|</span>
+                            <span>1h 36m</span>
+                            <span>|</span>
+                            <span class="inline-flex items-center bg-gray-700 text-gray-200 px-2 py-0.5 rounded-md text-xs font-medium">
+                                U
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Showtimes -->
+                    <div class="mt-4">
+                        <h3 class="text-lg font-semibold text-white mb-3">Today's Shows</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            
+                            <!-- Show 1 -->
+                            <div class="bg-slate-700/50 rounded-lg p-4 flex justify-between items-center transition-all hover:bg-slate-700">
+                                <div>
+                                    <div class="text-xl font-bold text-white">18:00</div>
+                                    <div class="text-sm text-gray-300">Silver Screen</div>
+                                </div>
+                                <div class="text-center px-2">
+                                    <div class="text-2xl font-bold text-red-500">12</div>
+                                    <div class="text-xs text-gray-400 font-medium">of 50 Seats</div>
+                                </div>
+                                <a href="/shows/Inside-Out-2/Silver-Screen/12/18:00" class="bg-red-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold shadow-md hover:bg-red-700 transition duration-200">
+                                    View Seats
+                                </a>
+                            </div>
+
+                            <!-- Show 2 -->
+                            <div class="bg-slate-700/50 rounded-lg p-4 flex justify-between items-center transition-all hover:bg-slate-700">
+                                <div>
+                                    <div class="text-xl font-bold text-white">18:30</div>
+                                    <div class="text-sm text-gray-300">Cineplex Royale</div>
+                                </div>
+                                <div class="text-center px-2">
+                                    <div class="text-2xl font-bold text-green-400">39</div>
+                                    <div class="text-xs text-gray-400 font-medium">of 50 Seats</div>
+                                </div>
+                                <a href="/shows/Inside-Out-2/Cineplex-Royale/44/18:30" class="bg-red-600 tex53t-white px-5 py-2.5 rounded-lg text-sm font-semibold shadow-md hover:bg-red-700 transition duration-200">
+                                    View Seats
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-700/50 mt-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-gray-400 text-sm">
+            &copy; 2025 MovieBooker. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
+

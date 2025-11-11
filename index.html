@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Booker - Book Tickets Online</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Font (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      /* Smooth scrolling */
+      scroll-behavior: smooth;
+    }
+    
+    /* Custom gradient for hero */
+    .hero-gradient {
+      background: linear-gradient(to bottom, rgba(17, 24, 39, 0.8), rgba(17, 24, 39, 1)), url('https://placehold.co/1920x1080/1a202c/1a202c?text=') no-repeat center center;
+      background-size: cover;
+    }
+
+    /* Custom scrollbar (optional, but adds to the theme) */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1f2937; /* gray-800 */
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ef4444; /* red-500 */
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #dc2626; /* red-600 */
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-900/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-700/50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <a class="text-2xl font-bold text-white flex items-center gap-2" href="#">
+          <span class="text-red-500">🎬</span> MovieBooker
+        </a>
+        
+        <!-- Desktop Nav -->
+        <div class="hidden sm:flex sm:items-center sm:space-x-6">
+          <a href="#" class="text-gray-300 hover:text-white transition duration-150">Now Showing</a>
+          <a href="#" class="text-gray-300 hover:text-white transition duration-150">Coming Soon</a>
+          <a href="#" class="text-gray-300 hover:text-white transition duration-150">Theatres</a>
+        </div>
+        
+        <!-- Auth Links -->
+        <div class="hidden sm:flex items-center space-x-3">
+          <a href="/login" class="text-gray-300 hover:text-white transition duration-150 px-3 py-2 rounded-md text-sm font-medium">Login</a>
+          <a href="/signup" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition duration-150">Sign Up</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="sm:hidden">
+          <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu (hidden by default) -->
+    <div id="mobile-menu" class="sm:hidden hidden">
+      <div class="px-2 pt-2 pb-3 space-y-1">
+        <a href="#" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Now Showing</a>
+        <a href="#" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Coming Soon</a>
+        <a href="#" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Theatres</a>
+        <a href="#" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Login</a>
+        <a href="#" class="bg-red-600 hover:bg-red-700 text-white block px-4 py-2 rounded-lg text-base font-medium transition duration-150">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-gradient">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 text-center">
+      <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+        Your Reel Adventure Awaits
+      </h1>
+      <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+        Find, book, and enjoy the latest movies in cinemas near you.
+      </p>
+      
+      <!-- Search Bar -->
+      <div class="max-w-xl mx-auto">
+        <div class="flex items-center bg-white rounded-full shadow-lg overflow-hidden">
+          <input 
+            type="text" 
+            placeholder="Search for movies, events, or cinemas..." 
+            class="w-full px-6 py-4 text-gray-700 focus:outline-none"
+          >
+          <button class="bg-red-600 hover:bg-red-700 text-white px-6 py-4 transition duration-150">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    
+    <!-- Now Showing Section -->
+    <section id="now-showing">
+      <h2 class="text-3xl font-bold text-white mb-8">Now Showing</h2>
+      
+      <!-- Movie Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+        
+        <!-- Movie Card 1 -->
+        <div class="bg-gray-800 rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:scale-105">
+          <a href="#">
+            <img src="https://placehold.co/300x450/ef4444/ffffff?text=Dune:%20Part%20Two" alt="Movie Poster" class="w-full h-auto object-cover">
+          </a>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-white truncate">Dune: Part Two</h3>
+            <p class="text-sm text-gray-400">Sci-Fi / Adventure</p>
+            <button class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-150">
+              Book Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Movie Card 2 -->
+        <div class="bg-gray-800 rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:scale-105">
+          <a href="#">
+            <img src="https://placehold.co/300x450/3b82f6/ffffff?text=The%20Batman" alt="Movie Poster" class="w-full h-auto object-cover">
+          </a>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-white truncate">The Batman</h3>
+            <p class="text-sm text-gray-400">Action / Crime</p>
+            <button class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-150">
+              Book Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Movie Card 3 -->
+        <div class="bg-gray-800 rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:scale-105">
+          <a href="#">
+            <img src="https://placehold.co/300x450/10b981/ffffff?text=Inside%20Out%202" alt="Movie Poster" class="w-full h-auto object-cover">
+          </a>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-white truncate">Inside Out 2</h3>
+            <p class="text-sm text-gray-400">Animation / Family</p>
+            <button class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-150">
+              Book Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Movie Card 4 -->
+        <div class="bg-gray-800 rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:scale-105">
+          <a href="#">
+            <img src="https://placehold.co/300x450/f97316/ffffff?text=Furiosa" alt="Movie Poster" class="w-full h-auto object-cover">
+          </a>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-white truncate">Furiosa</h3>
+            <p class="text-sm text-gray-400">Action / Sci-Fi</p>
+            <button class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-150">
+              Book Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Movie Card 5 -->
+        <div class="bg-gray-800 rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:scale-105">
+          <a href="#">
+            <img src="https://placehold.co/300x450/8b5cf6/ffffff?text=Joker:%20Folie%20a%20Deux" alt="Movie Poster" class="w-full h-auto object-cover">
+          </a>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-white truncate">Joker: Folie à Deux</h3>
+            <p class="text-sm text-gray-400">Thriller / Musical</p>
+            <button class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-150">
+              Book Now
+            </button>
+          </div>
+        </div>
+        
+        <!-- Add more cards as needed -->
+        <!-- Movie Card 6 -->
+        <div class="bg-gray-800 rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:scale-105">
+          <a href="#">
+            <img src="https://placehold.co/300x450/ec4899/ffffff?text=Kingdom%20of%20Apes" alt="Movie Poster" class="w-full h-auto object-cover">
+          </a>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-white truncate">Kingdom of Apes</h3>
+            <p class="text-sm text-gray-400">Action / Sci-Fi</p>
+            <button class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-150">
+              Book Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Movie Card 7 -->
+        <div class="bg-gray-800 rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:scale-105">
+          <a href="#">
+            <img src="https://placehold.co/300x450/f59e0b/ffffff?text=The%20Garfield%20Movie" alt="Movie Poster" class="w-full h-auto object-cover">
+          </a>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-white truncate">The Garfield Movie</h3>
+            <p class="text-sm text-gray-400">Animation / Comedy</p>
+            <button class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-150">
+              Book Now
+            </button>
+          </div>
+        </div>
+        
+        <!-- Movie Card 8 -->
+        <div class="bg-gray-800 rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:scale-105">
+          <a href="#">
+            <img src="https://placehold.co/300x450/06b6d4/ffffff?text=IF" alt="Movie Poster" class="w-full h-auto object-cover">
+          </a>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-white truncate">IF</h3>
+            <p class="text-sm text-gray-400">Comedy / Family</p>
+            <button class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-150">
+              Book Now
+            </button>
+          </div>
+        </div>
+        
+        <!-- Movie Card 9 -->
+        <div class="bg-gray-800 rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:scale-105">
+          <a href="#">
+            <img src="https://placehold.co/300x450/6366f1/ffffff?text=Civil%20War" alt="Movie Poster" class="w-full h-auto object-cover">
+          </a>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-white truncate">Civil War</h3>
+            <p class="text-sm text-gray-400">Action / Thriller</p>
+            <button class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-150">
+              Book Now
+            </D>
+          </div>
+        </div>
+        
+        <!-- Movie Card 10 -->
+        <div class="bg-gray-800 rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:scale-105">
+          <a href="#">
+            <img src="https://placehold.co/300x450/d946ef/ffffff?text=Spider-Verse" alt="Movie Poster" class="w-full h-auto object-cover">
+          </a>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold text-white truncate">Spider-Man: Spider-Verse</h3>
+            <p class="text-sm text-gray-400">Animation / Action</p>
+            <button class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-150">
+              Book Now
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    
+    <!-- Coming Soon Section -->
+    <section id="coming-soon" class="mt-20">
+      <h2 class="text-3xl font-bold text-white mb-8">Coming Soon</h2>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+        
+        <!-- Coming Soon Card 1 -->
+        <div class="bg-gray-800/50 rounded-lg overflow-hidden shadow-lg transition duration-300 hover:shadow-red-500/30">
+          <a href="#">
+            <img src="https://placehold.co/300x450/4b5563/ffffff?text=Deadpool%20&%20Wolverine" alt="Coming Soon Movie" class="w-full h-auto object-cover">
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-white truncate">Deadpool & Wolverine</h3>
+              <p class="text-sm text-gray-400">Releasing July 26</p>
+            </div>
+          </a>
+        </div>
+        
+        <!-- Coming Soon Card 2 -->
+        <div class="bg-gray-800/50 rounded-lg overflow-hidden shadow-lg transition duration-300 hover:shadow-blue-500/30">
+          <a href="#">
+            <img src="https://placehold.co/300x450/4b5563/ffffff?text=Beetlejuice%202" alt="Coming Soon Movie" class="w-full h-auto object-cover">
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-white truncate">Beetlejuice 2</h3>
+              <p class="text-sm text-gray-400">Releasing Sept 6</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Coming Soon Card 3 -->
+        <div class="bg-gray-800/50 rounded-lg overflow-hidden shadow-lg transition duration-300 hover:shadow-purple-500/30">
+          <a href="#">
+            <img src="https://placehold.co/300x450/4b5563/ffffff?text=Gladiator%202" alt="Coming Soon Movie" class="w-full h-auto object-cover">
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-white truncate">Gladiator 2</h3>
+              <p class="text-sm text-gray-400">Releasing Nov 22</p>
+            </div>
+          </a>
+        </div>
+        
+        <!-- Coming Soon Card 4 -->
+        <div class="bg-gray-800/50 rounded-lg overflow-hidden shadow-lg transition duration-300 hover:shadow-green-500/30">
+          <a href="#">
+            <img src="https://placehold.co/300x450/4b5563/ffffff?text=Wicked" alt="Coming Soon Movie" class="w-full h-auto object-cover">
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-white truncate">Wicked</h3>
+              <p class="text-sm text-gray-400">Releasing Nov 27</p>
+            </div>
+          </a>
+        </div>
+        
+        <!-- Coming Soon Card 5 -->
+        <div class="bg-gray-800/50 rounded-lg overflow-hidden shadow-lg transition duration-300 hover:shadow-yellow-500/30">
+          <a href="#">
+            <img src="https://placehold.co/300x450/4b5563/ffffff?text=Mufasa" alt="Coming Soon Movie" class="w-full h-auto object-cover">
+            <div class="p-4">
+              <h3 class="text-lg font-semibold text-white truncate">Mufasa: The Lion King</h3>
+              <p class="text-sm text-gray-400">Releasing Dec 20</p>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 border-t border-gray-800 mt-16">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Logo & Copyright -->
+        <div>
+          <a class="text-2xl font-bold text-white flex items-center gap-2 mb-4" href="#">
+            <span class="text-red-500">🎬</span> MovieBooker
+          </a>
+          <p class="text-gray-400 text-sm">
+            &copy; 2025 Movie Booker. All rights reserved.
+          </p>
+          <p class="text-gray-500 text-xs mt-2">
+            Developed by Pranav Deshpande (Updated by Gemini)
+          </p>
+        </div>
+        
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition">About Us</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition">Contact</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition">FAQ</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition">Careers</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="font-semibold text-white mb-4">Legal</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition">Privacy Policy</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition">Terms of Service</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition">Cookie Policy</a></li>
+          </ul>
+        </div>
+        
+        <!-- Social Media -->
+        <div>
+          <h4 class="font-semibold text-white mb-4">Follow Us</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition">
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+              </svg>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition">
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+              </svg>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition">
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.398.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.023.047 1.351.058 3.807.058h.468c2.456 0 2.784-.011 3.807-.058.975-.045 1.504-.207 1.857-.344.467-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.047-1.023.058-1.351.058-3.807v-.468c0-2.456-.011-2.784-.058-3.807-.045-.975-.207-1.504-.344-1.857-.182-.466-.398-.8-.748-1.15-.35-.35-.683-.566-1.15-.748-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 100 10.27 5.135 5.135 0 000-10.27zm0 1.802a3.333 3.333 0 110 6.666 3.333 3.333 0 010-6.666zm5.338-3.205a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z" clip-rule="evenodd" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+    // JavaScript for mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>
